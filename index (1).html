@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikita Singh | AI & Full-Stack Developer</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --background-color: #ecf0f1;
+            --text-color: #34495e;
+            --card-bg-color: #ffffff;
+            --header-font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --body-font: 'Georgia', serif;
+        }
+
+        body {
+            font-family: var(--body-font);
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav .logo {
+            font-family: var(--header-font);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--header-font);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            text-align: center;
+            min-height: 80vh;
+            background: linear-gradient(to right, #34495e, #2c3e50);
+            color: white;
+        }
+        
+        #hero h1 {
+            font-family: var(--header-font);
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        #hero p {
+            font-size: 1.5rem;
+            color: #bdc3c7;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #2980b9;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-content img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background-color: var(--card-bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .skill-category h3 {
+            font-family: var(--header-font);
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--background-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-category li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--card-bg-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .project-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .project-tags {
+            margin-top: 1rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: #e0e0e0;
+            color: #555;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-links {
+            padding: 1rem 1.5rem;
+            background-color: #f9f9f9;
+            text-align: right;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+        
+        /* Experience & Initiatives */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+        
+        .timeline-item.right {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--secondary-color);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item.left::after {
+            right: -12px;
+        }
+
+        .timeline-item.right::after {
+            left: -12px;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: var(--card-bg-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+        
+        #contact .section-title {
+            color: white;
+        }
+        
+        #contact p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin: 0 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #222;
+            color: #aaa;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Nikita Singh</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Nikita Singh</h1>
+                <p>AI and Full-Stack Development</p>
+                <a href="#projects" class="cta-button">View My Work</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+             <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <img src="https://i.ibb.co/HTgc8fMp/nikita-profile-jpg.jpg" alt="Nikita Singh">
+                <div>
+                    <p>Computer Science Engineering student at Banasthali Vidyapith with expertise in AI, full-stack development. My work focuses on creating impactful solutions in defense security, healthcare, rural education, and robotics.</p>
+                    <p>I am passionate about leveraging technology for national service and driving meaningful innovation through collaborative and challenging projects. My goal is to apply my skills to solve real-world problems and contribute positively to society.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section" style="background-color: #f8f9f9;">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>C++</li>
+                        <li>Java</li>
+                        <li>JavaScript</li>
+                        <li>HTML & CSS</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Frameworks & Libraries</h3>
+                    <ul>
+                        <li>React.js</li>
+                        <li>Flask</li>
+                        <li>OpenCV</li>
+                        <li>TensorFlow Lite</li>
+                        <li>NLP (NLTK, spaCy, Transformers)</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases & Cloud</h3>
+                    <ul>
+                        <li>Firebase</li>
+                        <li>MySQL</li>
+                        <li>GitHub</li>
+                        <li>Oracle Cloud (OCI) Foundations</li>
+                    </ul>
+                </div>
+                 <div class="skill-category">
+                    <h3>AI/ML & Tools</h3>
+                    <ul>
+                        <li>Edge AI Applications</li>
+                        <li>Computer Vision</li>
+                        <li>Natural Language Processing</li>
+                        <li>Speech-to-Text & Text-to-Speech APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Core CS Concepts</h3>
+                    <ul>
+                        <li>Data Structures & Algorithms (DSA)</li>
+                        <li>Object-Oriented Programming (OOP)</li>
+                        <li>Database Management Systems (DBMS)</li>
+                        <li>Software Development Lifecycle (SDLC)</li>
+                        <li>RESTful APIs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-card-content">
+                        <h3>Trinetra AI - Armed Force Security System</h3>
+                        <p>Developed a full-stack AI security suite for armed forces featuring intelligent dashboards, automated surveillance, and a 3D VR training module.</p>
+                        <div class="project-tags">
+                           <span class="tag">Python</span><span class="tag">React</span><span class="tag">Firebase</span><span class="tag">OpenCV</span><span class="tag">AI/ML</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                       <a href="https://github.com/nikitasingh19" target="_blank">Source Code</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-card-content">
+                        <h3>SeedToSky - AI for Rural Education</h3>
+                        <p>Built an AI-powered platform for rural students providing local-language support, interactive English learning modules, and an automated doubt-solving system.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">TensorFlow Lite</span><span class="tag">Firebase</span><span class="tag">NLP</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                       <a href="https://github.com/nikitasingh19" target="_blank">Source Code</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-card-content">
+                        <h3>MirageBreaker AI - Public Health Chatbot</h3>
+                        <p>Created a multilingual public health chatbot to disseminate verified information and answer queries in multiple regional languages to combat misinformation.</p>
+                         <div class="project-tags">
+                            <span class="tag">AI</span><span class="tag">Chatbot</span><span class="tag">NLP</span><span class="tag">Python</span><span class="tag">Hackathon</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                       <a href="https://github.com/nikitasingh19" target="_blank">Source Code</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-card-content">
+                        <h3>Integrated Disaster Response System</h3>
+                        <p>Developed a system combining drones and ground robots for disaster response, designed to navigate hazardous environments and locate survivors.</p>
+                        <div class="project-tags">
+                            <span class="tag">Robotics</span><span class="tag">Computer Vision</span><span class="tag">Python</span><span class="tag">Hackathon</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/nikitasingh19" target="_blank">Source Code</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="experience" class="section" style="background-color: #f8f9f9;">
+            <h2 class="section-title">Experience & Initiatives</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Public Speaker, Youth Conclave</h3>
+                        <p>Delivered a talk on 'Digital Nation: Future of India', discussing the role of technology in shaping our country's future.</p>
+                    </div>
+                </div>
+                 <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Volunteer, Digital India Literacy Drive</h3>
+                        <p>Taught basic computing skills and digital literacy to rural women, empowering them with technology.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Workshop Organizer, AI for Everyone</h3>
+                        <p>Organized and led a campus bootcamp in collaboration with the tech club to introduce students to the fundamentals of Artificial Intelligence.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>Finalist, Inter-College Debate</h3>
+                        <p>Represented Banasthali Vidyapith and argued on the topic 'Technology for Social Impact', reaching the final round.</p>
+                    </div>
+                </div>
+                 <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>Hackathon Qualifier & Participant</h3>
+                        <p>Qualified in the internal rounds for Smart India Hackathon (2023, 2025) and actively participated in Hack with Rajasthan 2025.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of an innovative vision.</p>
+            <div class="contact-info">
+                 <a href="mailto:niharikasingh11892@gmail.com">niharikasingh11892@gmail.com</a>
+                 <span>&bull;</span>
+                 <a href="https://github.com/nikitasingh19" target="_blank">GitHub</a>
+                 <span>&bull;</span>
+                 <a href="https://nikitasingh19.github.io" target="_blank">Portfolio Site</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Nikita Singh. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
